@@ -1,6 +1,6 @@
 # Swaratāla Vaibhava · स्वरताल वैभव
 
-A riyaz companion that runs in your browser, built for the phone: a **tanpura**, a **metronome** and a **tabla**, which can all play together, even in the background.
+A sadhana / riyaz companion that runs in your browser, built for the phone: a **tanpura**, a **metronome** and a **tabla**, which can all play together, even in the background.
 
 Live at **https://swaratalavaibhava.sachinkothamasa.com**
 
