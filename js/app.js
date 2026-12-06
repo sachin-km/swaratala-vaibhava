@@ -34,7 +34,8 @@ const defaults = {
   cents: 0,
   first: "pa",
   tanpuraVol: 0.6,
-  tablaBpm: 80,
+  tablaBpm: 120, // matras per minute
+  tempoV: 2,
   taal: "keherwa",
   sync: true,
   syncV: 2,
@@ -63,6 +64,9 @@ try {
     // "Keep in step" is on by default. Older saves may hold an accidental "off", so only
     // trust a saved value that was written by this version (syncV 2).
     if (saved.syncV !== 2) delete saved.sync;
+    // The default tempo moved from 80 to 120 matras/min: replace a saved 80 (the old default),
+    // but keep any tempo the user actually chose.
+    if (saved.tempoV !== 2 && saved.tablaBpm === 80) delete saved.tablaBpm;
     S = { ...S, ...saved, met: { ...S.met, ...(saved.met || {}), trainer: { ...S.met.trainer, ...(saved.met?.trainer || {}) } } };
   }
   // The speed trainer always starts switched off; the user opts in each session.

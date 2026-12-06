@@ -1,6 +1,6 @@
 // Minimal service worker: makes the app installable and work offline.
 // Strategy: stale-while-revalidate for same-origin GETs.
-const CACHE = "surtaalvaibhav-v15";
+const CACHE = "surtaalvaibhav-v16";
 const ASSETS = [
   "./",
   "index.html",
