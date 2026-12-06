@@ -2,7 +2,7 @@
   "name": "swaratala-vaibhava",
   "version": "1.0.0",
   "private": false,
-  "description": "Swaratāla Vaibhava: a tanpura, metronome and tabla for sadhana and riyaz, as a static web app that plays in the background.",
+  "description": "Swaratāla Vaibhava: a tanpura, metronome and tabla for sadhana / riyaz, as a static web app that plays in the background.",
   "type": "module",
   "scripts": {
     "start": "npx --yes serve -l 3000 .",
