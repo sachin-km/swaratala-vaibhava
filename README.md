@@ -1,4 +1,4 @@
-# Swaratāla Vaibhava · स्वरताल वैभव
+# Swaratāla Vaibhava · ಸ್ವರತಾಳ ವೈಭವ · स्वरताल वैभव
 
 A sadhana / riyaz companion that runs in your browser, built for the phone: a **tanpura**, a **metronome** and a **tabla**, which can all play together, even in the background.
 
@@ -11,6 +11,7 @@ Live at **https://swaratalavaibhava.sachinkothamasa.com**
 - **Tabla**: plays real thekas (Keherwa, Dadra, Teentaal, Jhaptaal, Rupak, Ektaal, Chautal) at your tempo, tuned to the Sa you pick on the tanpura.
 - **Locked together**: when the tabla and metronome both play, the metronome clicks in time with the tabla's matras, with the strong click on sam. You can click on every matra, every 2 or 4, or once per vibhag.
 - **Background play**: the audio is routed through an `<audio>` element with Media Session controls, so it keeps playing with the screen off or while you use another app. Pause from the lock screen, tap **Stop all**, or set a sleep timer.
+- **Kannada and Hindi interface**: a ಕನ್ನಡ | हिन्दी switch at the top changes the native-script labels instantly, without interrupting anything that is playing. The choice is remembered, and the first visit follows the browser language. The app name always shows both scripts. See `js/i18n.js` to add or edit strings.
 - **Installable and offline**: it is a PWA, so it can be added to the home screen and works offline once loaded.
 
 There is no backend and no build step. It is plain HTML, CSS and ES modules, using the Web Audio API.
@@ -32,6 +33,7 @@ It is a static site. Point Vercel, Netlify, GitHub Pages or any static host at t
 ```
 index.html            the three tabs, settings and About dialog
 css/styles.css        saree-inspired theme
+js/i18n.js            Kannada / Hindi strings and the language switch
 js/app.js             UI wiring, state, sync between tabla and metronome
 js/engine.js          shared AudioContext, background playback, scheduler clock
 js/tanpura.js         loop player with crossfades

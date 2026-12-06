@@ -2,6 +2,7 @@ import * as engine from "./engine.js";
 import { Tanpura, FIRST_STRING } from "./tanpura.js";
 import { Tabla, THEKAS, thekaById } from "./tabla.js";
 import { Metronome, cfg as met, SIG_PRESETS, TALA_PRESETS, SOUND_NAMES, tempoName, accentsFor } from "./metronome.js";
+import { applyI18n, setLang, getLang, onLangChange } from "./i18n.js";
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -902,6 +903,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   requestAnimationFrame(rafLoop);
 })();
 
+applyI18n();
 buildNotes();
 showTab(S.tab, false);
 buildTaalPicker();
@@ -913,6 +915,23 @@ applyTabla();
 applyMet();
 applyMaster();
 refresh();
+
+/* Language switch (Kannada | Hindi) ---------------------------------- */
+
+// Only text and attributes are swapped; nothing is rebuilt and no audio state is
+// touched, so whatever is playing carries on.
+$("langSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-lang-btn]");
+  if (b) setLang(b.dataset.langBtn);
+});
+$("langSeg").addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  const next = getLang() === "kn" ? "hi" : "kn";
+  setLang(next);
+  $("langSeg").querySelector(`[data-lang-btn="${next}"]`).focus();
+});
+// Re-render dynamic text that may carry native script (status lines, lock-screen title).
+onLangChange(() => refresh());
 
 /* About dialog ------------------------------------------------------ */
 

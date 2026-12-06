@@ -30,35 +30,43 @@
       <div class="mast-top">
         <button id="aboutBtn" class="chip about-btn" aria-haspopup="dialog">About</button>
         <button id="installBtn" class="chip install" hidden>Install app</button>
+        <div class="lang-seg" id="langSeg" role="radiogroup" data-i18n-aria="lang.label" aria-label="Language">
+          <button type="button" role="radio" lang="kn" data-lang-btn="kn" aria-checked="false">ಕನ್ನಡ</button>
+          <button type="button" role="radio" lang="hi" data-lang-btn="hi" aria-checked="false">हिन्दी</button>
+        </div>
       </div>
       <h1>Swarat&#257;la Vaibhava</h1>
-      <p class="sub">स्वरताल वैभव</p>
+      <p class="sub">
+        <span lang="kn">ಸ್ವರತಾಳ ವೈಭವ</span>
+        <span class="sub-dot" aria-hidden="true"></span>
+        <span lang="hi">स्वरताल वैभव</span>
+      </p>
     </header>
 
     <div class="app">
       <nav class="tabs" id="tabs" role="tablist" aria-label="Choose instrument">
         <button role="tab" id="tab-tanpura" data-tab="tanpura" aria-controls="panel-tanpura" aria-selected="true">
-          <b>Tanpura</b><small>तानपुरा</small><i class="live" hidden></i>
+          <b>Tanpura</b><small data-i18n="tab.tanpura">तानपुरा</small><i class="live" hidden></i>
         </button>
         <button role="tab" id="tab-metronome" data-tab="metronome" aria-controls="panel-metronome" aria-selected="false">
-          <b>Metronome</b><small>लय</small><i class="live" hidden></i>
+          <b>Metronome</b><small data-i18n="tab.metronome">लय</small><i class="live" hidden></i>
         </button>
         <button role="tab" id="tab-tabla" data-tab="tabla" aria-controls="panel-tabla" aria-selected="false">
-          <b>Tabla</b><small>तबला</small><i class="live" hidden></i>
+          <b>Tabla</b><small data-i18n="tab.tabla">तबला</small><i class="live" hidden></i>
         </button>
       </nav>
 
       <!-- Tanpura (Sa pitch + pattern + play) -->
       <section class="tp panel" id="panel-tanpura" role="tabpanel" aria-labelledby="tab-tanpura">
         <div class="tp-head">
-          <h2>Tanpura <small>तानपुरा</small></h2>
+          <h2>Tanpura <small data-i18n="tab.tanpura">तानपुरा</small></h2>
           <span class="tp-status" id="tanpuraStatus">Stopped</span>
         </div>
 
         <p class="tp-label">Select Pattern</p>
         <div class="pattern" id="patternSeg" role="group" aria-label="Pattern">
-          <button data-v="pa"><b>सा पा</b><small>SA PA</small></button>
-          <button data-v="ma"><b>सा मा</b><small>SA MA</small></button>
+          <button data-v="pa"><b data-i18n="pattern.pa">सा पा</b><small>SA PA</small></button>
+          <button data-v="ma"><b data-i18n="pattern.ma">सा मा</b><small>SA MA</small></button>
         </div>
 
         <div id="noteGrid" class="tp-notes" role="radiogroup" aria-label="Sa pitch"></div>
@@ -94,7 +102,7 @@
       <!-- Metronome -->
       <section class="card panel" id="panel-metronome" role="tabpanel" aria-labelledby="tab-metronome" hidden>
         <div class="card-head">
-          <h2>Metronome <small>लय</small></h2>
+          <h2>Metronome <small data-i18n="tab.metronome">लय</small></h2>
           <span class="status" id="metStatus">Stopped</span>
         </div>
         <p class="sync-note" id="metSync" hidden></p>
@@ -184,7 +192,7 @@
       <!-- Tabla -->
       <section class="card panel" id="panel-tabla" role="tabpanel" aria-labelledby="tab-tabla" hidden>
         <div class="card-head">
-          <h2>Tabla <small>तबला</small></h2>
+          <h2>Tabla <small data-i18n="tab.tabla">तबला</small></h2>
           <span class="status" id="tablaStatus">Stopped</span>
         </div>
 
@@ -269,7 +277,10 @@
 
     <dialog id="aboutDlg" class="about" aria-labelledby="aboutTitle">
       <form method="dialog">
-        <h2 id="aboutTitle">Swarat&#257;la Vaibhava <small>स्वरताल वैभव</small></h2>
+        <h2 id="aboutTitle">
+          Swarat&#257;la Vaibhava
+          <small><span lang="kn">ಸ್ವರತಾಳ ವೈಭವ</span> <span class="sub-dot" aria-hidden="true"></span> <span lang="hi">स्वरताल वैभव</span></small>
+        </h2>
         <p>
           A sadhana / riyaz companion: a tanpura in all twelve pitches (Sa&nbsp;Pa / Sa&nbsp;Ma), a metronome with Indian taals,
           and a tabla that plays the theka at your tempo. They can all play together, even in the background.
