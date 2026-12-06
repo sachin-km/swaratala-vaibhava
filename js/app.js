@@ -35,11 +35,12 @@ const defaults = {
   first: "pa",
   tanpuraVol: 0.6,
   tablaBpm: 120, // matras per minute
-  tempoV: 2,
+  tempoV: 3,
   taal: "keherwa",
   sync: true,
   syncV: 2,
-  syncEvery: 1, // metronome click every N matras while in step (0 = once per vibhag)
+  syncEvery: 2, // metronome click every N matras while in step (0 = once per vibhag): 2 matras = 1 quarter note
+  everyV: 2,
   tablaVol: 0.85,
   master: 0.9,
   background: true,
@@ -66,7 +67,10 @@ try {
     if (saved.syncV !== 2) delete saved.sync;
     // The default tempo moved from 80 to 120 matras/min: replace a saved 80 (the old default),
     // but keep any tempo the user actually chose.
-    if (saved.tempoV !== 2 && saved.tablaBpm === 80) delete saved.tablaBpm;
+    // Same for the first-run tempo: a saved value from before this version is dropped once.
+    if (saved.tempoV !== 3) delete saved.tablaBpm;
+    // Default click grid is now every 2 matras (a quarter note), so the metronome doesn't crowd the tabla.
+    if (saved.everyV !== 2) delete saved.syncEvery;
     S = { ...S, ...saved, met: { ...S.met, ...(saved.met || {}), trainer: { ...S.met.trainer, ...(saved.met?.trainer || {}) } } };
   }
   // The speed trainer always starts switched off; the user opts in each session.
@@ -295,21 +299,22 @@ function buildSyncChips() {
   const sizes = t.vibhags.map((v) => v.beats.length);
   const even = sizes.every((x) => x === sizes[0]);
   if (S.syncEvery === 0 && even) S.syncEvery = sizes[0];
-  if (S.syncEvery && len % S.syncEvery) S.syncEvery = 1;
+  // The preference stays as chosen; a taal it doesn't divide (7 matras, say) just uses every matra.
+  const eff = S.syncEvery && len % S.syncEvery ? 1 : S.syncEvery;
   const box = $("syncEvery");
   box.innerHTML = "";
   const add = (label, v) => {
     const b = document.createElement("button");
-    b.className = "chip" + (S.syncEvery === v ? " on" : "");
+    b.className = "chip" + (eff === v ? " on" : "");
     b.textContent = label;
     b.dataset.v = v;
     b.setAttribute("role", "radio");
-    b.setAttribute("aria-checked", S.syncEvery === v);
+    b.setAttribute("aria-checked", eff === v);
     box.appendChild(b);
   };
   divisors(len).forEach((n) => add(n === 1 ? "Every matra" : n === len ? "Once a cycle" : `Every ${n}`, n));
   if (!even) add("Each vibhag", 0);
-  const n = S.syncEvery || 0;
+  const n = eff || 0;
   $("syncEveryInfo").textContent = n
     ? `${len / n} click${len / n > 1 ? "s" : ""} per cycle of ${len} matras`
     : `${t.vibhags.length} clicks per cycle, one at the start of each vibhag (${sizes.join(" + ")})`;
