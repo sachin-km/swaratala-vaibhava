@@ -9,7 +9,6 @@ let ctx = null;
 let master = null;
 let comp = null;
 let reverbSend = null;
-let streamDest = null;
 let audioEl = null;
 let noiseBuffer = null;
 
@@ -91,69 +90,62 @@ function makeImpulse(seconds, decay) {
   return buf;
 }
 
-// Output routing. In "background mode" the whole mix is piped through a
-// MediaStream into a real <audio> element. Browsers treat that as media
-// playback, so it keeps running with the screen off / browser in the
-// background and shows lock-screen controls via the Media Session API.
+// Output routing. The mix always goes straight to the device output (that path is
+// smooth on phones). In "background mode" a real <audio> element also plays a silent,
+// looping clip. To the browser that is media playback, so the tab is kept alive and
+// un-throttled with the screen off / browser in the background, the audio session
+// stays open, and lock-screen controls appear through the Media Session API.
 //
-// The stream → <audio> path adds an extra buffering hop that can crackle or drop
-// out on phones, so while the page is on screen the mix goes straight to the
-// device output. The <audio> element still plays (silently) so the browser keeps
-// the media session; the mix is switched onto the stream only once the page is hidden.
-let outTarget = null; // "direct" | "stream"
+// (An earlier version piped the mix through a MediaStream into that element. That
+// extra buffering hop crackled and dropped out on Android Chrome, so it was removed.)
 
-function setOutput(target) {
-  if (target === outTarget) return;
-  const prev = outTarget;
-  outTarget = target;
-  const node = target === "stream" ? streamDest : ctx.destination;
-  comp.connect(node);
-  if (prev) {
-    // overlap for a moment so the hand-over doesn't click
-    const old = prev === "stream" ? streamDest : ctx.destination;
-    setTimeout(() => {
-      try {
-        comp.disconnect(old);
-      } catch (_) {}
-    }, 250);
-  }
+// One second of near-silence as a WAV (±1 LSB dither, so it never reads as digital silence).
+function silentWavUrl() {
+  const rate = 8000;
+  const n = rate;
+  const buf = new ArrayBuffer(44 + n * 2);
+  const v = new DataView(buf);
+  const str = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF");
+  v.setUint32(4, 36 + n * 2, true);
+  str(8, "WAVEfmt ");
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); // PCM
+  v.setUint16(22, 1, true); // mono
+  v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 2, true);
+  v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true);
+  str(36, "data");
+  v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, i % 2 ? 1 : -1, true);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
 }
 
-// exposed for tests / tooling
-export const _dev = {
-  setOutput: (t) => setOutput(t),
-  get output() {
-    return outTarget;
-  },
-};
+let connected = false;
 
 function route() {
-  if (backgroundMode && ctx.createMediaStreamDestination) {
-    if (!streamDest) {
-      streamDest = ctx.createMediaStreamDestination();
+  if (!connected) {
+    comp.connect(ctx.destination);
+    connected = true;
+  }
+  if (backgroundMode) {
+    if (!audioEl) {
       audioEl = new Audio();
-      audioEl.srcObject = streamDest.stream;
+      audioEl.src = silentWavUrl();
+      audioEl.loop = true;
+      audioEl.volume = 1;
       audioEl.setAttribute("playsinline", "");
       audioEl.addEventListener("pause", () => {
         if (!selfPause && users > 0) externalPauseHandler();
       });
     }
-    setOutput(document.hidden ? "stream" : "direct");
     selfPause = false;
     const p = audioEl.play();
-    if (p && p.catch) {
-      p.catch(() => {
-        // Element couldn't start (policy / unsupported) → stay on direct output.
-        selfPause = true;
-        setOutput("direct");
-      });
-    }
-  } else {
-    setOutput("direct");
-    if (audioEl) {
-      selfPause = true;
-      audioEl.pause();
-    }
+    if (p && p.catch) p.catch(() => {}); // blocked: the sound still plays, just without the keep-alive
+  } else if (audioEl) {
+    selfPause = true;
+    audioEl.pause();
   }
 }
 
@@ -352,9 +344,6 @@ export function release() {
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (ctx && streamDest && backgroundMode) {
-    setOutput(document.hidden ? "stream" : "direct");
-  }
   if (!document.hidden && ctx && users > 0 && ctx.state !== "running") {
     ctx.resume().catch(() => {});
   }
