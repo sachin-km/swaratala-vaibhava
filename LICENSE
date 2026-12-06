@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-The MIT licence above covers the source code, the saree-inspired SVG artwork
-in img/ and icons/, and the synthesised tabla and metronome sounds.
-
-It does NOT cover the tanpura recordings in audio/tanpura/spardha/. Those are
-(c) Spardha School of Music (Spardha Learnings Private Limited) and remain their
-property. See audio/tanpura/spardha/CREDITS.md.

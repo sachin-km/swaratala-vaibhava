@@ -58,4 +58,4 @@ Browsers decide what happens when a page is not visible, so behaviour differs a 
 
 ## Licence
 
-The code is released under the [MIT licence](LICENSE). The tanpura recordings are excluded, as described above.
+The code is released under the [MIT licence](LICENSE). The tanpura recordings are excluded; see [NOTICE.md](NOTICE.md).
