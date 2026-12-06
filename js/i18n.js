@@ -34,8 +34,7 @@ function detect() {
     const saved = localStorage.getItem(KEY);
     if (LANGS.includes(saved)) return saved;
   } catch (_) {}
-  const prefs = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
-  return /^kn\b/i.test(prefs[0] || "") ? "kn" : "hi";
+  return "hi"; // Hindi unless the user has picked Kannada
 }
 
 let lang = detect();

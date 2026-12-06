@@ -11,7 +11,7 @@ Live at **https://swaratalavaibhava.sachinkothamasa.com**
 - **Tabla**: plays real thekas (Keherwa, Dadra, Teentaal, Jhaptaal, Rupak, Ektaal, Chautal) at your tempo, tuned to the Sa you pick on the tanpura.
 - **Locked together**: when the tabla and metronome both play, the metronome clicks in time with the tabla's matras, with the strong click on sam. You can click on every matra, every 2 or 4, or once per vibhag.
 - **Background play**: the audio is routed through an `<audio>` element with Media Session controls, so it keeps playing with the screen off or while you use another app. Pause from the lock screen, tap **Stop all**, or set a sleep timer.
-- **Kannada and Hindi interface**: a ಕನ್ನಡ | हिन्दी switch at the top changes the native-script labels instantly, without interrupting anything that is playing. The choice is remembered, and the first visit follows the browser language. The app name always shows both scripts. See `js/i18n.js` to add or edit strings.
+- **Kannada and Hindi interface**: a ಕನ್ನಡ | हिन्दी switch at the top changes the native-script labels instantly, without interrupting anything that is playing. The choice is remembered, and it opens in Hindi by default. The app name always shows both scripts. See `js/i18n.js` to add or edit strings.
 - **Installable and offline**: it is a PWA, so it can be added to the home screen and works offline once loaded.
 
 There is no backend and no build step. It is plain HTML, CSS and ES modules, using the Web Audio API.

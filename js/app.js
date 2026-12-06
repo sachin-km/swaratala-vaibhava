@@ -37,6 +37,7 @@ const defaults = {
   tablaBpm: 80,
   taal: "keherwa",
   sync: true,
+  syncV: 2,
   syncEvery: 1, // metronome click every N matras while in step (0 = once per vibhag)
   tablaVol: 0.85,
   master: 0.9,
@@ -59,6 +60,9 @@ let S = structuredClone(defaults);
 try {
   const saved = JSON.parse(localStorage.getItem(KEY) || "null");
   if (saved) {
+    // "Keep in step" is on by default. Older saves may hold an accidental "off", so only
+    // trust a saved value that was written by this version (syncV 2).
+    if (saved.syncV !== 2) delete saved.sync;
     S = { ...S, ...saved, met: { ...S.met, ...(saved.met || {}), trainer: { ...S.met.trainer, ...(saved.met?.trainer || {}) } } };
   }
   // The speed trainer always starts switched off; the user opts in each session.
