@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="240" viewBox="0 0 64 240" preserveAspectRatio="none">
+  <defs>
+    <!-- concentric zari disc -->
+    <g id="disc">
+      <circle r="12" fill="none" stroke="#f3c56f" stroke-width="2"/>
+      <circle r="8" fill="none" stroke="#f3c56f" stroke-width="1.4"/>
+      <circle r="3.6" fill="#f3c56f"/>
+    </g>
+    <path id="chev" d="M0 0 L8 6 L0 12" fill="none" stroke="#f3c56f" stroke-width="2" stroke-linejoin="round"/>
+  </defs>
+
+  <!-- top teeth (gold, pointing up into the green) -->
+  <g fill="#f0b043">
+    <path d="M0 14 L8 0 L16 14Z M16 14 L24 0 L32 14Z M32 14 L40 0 L48 14Z M48 14 L56 0 L64 14Z"/>
+  </g>
+
+  <!-- orange body of the border -->
+  <rect y="14" width="64" height="136" fill="#f26a14"/>
+  <rect y="14" width="64" height="3" fill="#f3c56f"/>
+
+  <!-- zari row 1 : discs between bars -->
+  <rect y="24" width="64" height="2" fill="#f3c56f"/>
+  <rect y="62" width="64" height="2" fill="#f3c56f"/>
+  <g fill="#f3c56f"><rect x="0" y="26" width="3" height="36"/><rect x="29" y="26" width="3" height="36"/><rect x="5" y="26" width="1.2" height="36"/><rect x="34" y="26" width="1.2" height="36"/></g>
+  <use href="#disc" x="18" y="44"/>
+  <use href="#disc" x="49" y="44"/>
+
+  <!-- chevron row -->
+  <g><use href="#chev" x="2" y="71"/><use href="#chev" x="18" y="71"/><use href="#chev" x="34" y="71"/><use href="#chev" x="50" y="71"/></g>
+  <rect y="90" width="64" height="2" fill="#f3c56f" opacity=".7"/>
+
+  <!-- red teeth pointing up over the orange field -->
+  <g fill="#d9161c">
+    <path d="M0 172 L8 148 L16 172Z M16 172 L24 148 L32 172Z M32 172 L40 148 L48 172Z M48 172 L56 148 L64 172Z"/>
+  </g>
+  <rect y="172" width="64" height="68" fill="#d9161c"/>
+
+  <!-- zari row 2 on red -->
+  <rect y="182" width="64" height="2" fill="#f3c56f"/>
+  <rect y="216" width="64" height="2" fill="#f3c56f"/>
+  <g fill="#f3c56f"><rect x="0" y="184" width="3" height="32"/><rect x="29" y="184" width="3" height="32"/></g>
+  <use href="#disc" x="18" y="200"/>
+  <use href="#disc" x="49" y="200"/>
+  <g><use href="#chev" x="2" y="222"/><use href="#chev" x="18" y="222"/><use href="#chev" x="34" y="222"/><use href="#chev" x="50" y="222"/></g>
+</svg>

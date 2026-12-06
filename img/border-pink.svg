@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="200" viewBox="0 0 48 200" preserveAspectRatio="none">
+  <defs>
+    <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse" x="0" y="0">
+      <rect width="16" height="16" fill="#efb96d"/>
+      <path d="M0 0L16 16M16 0L0 16" stroke="#c4863c" stroke-width="1.6"/>
+      <path d="M8 0L16 8L8 16L0 8Z" fill="none" stroke="#fbdca0" stroke-width="1"/>
+      <circle cx="8" cy="8" r="1.8" fill="#9c5a1c"/>
+    </pattern>
+    <g id="bead">
+      <circle r="6" fill="#8a1a5e" stroke="#d9772a" stroke-width="2.4"/>
+      <circle r="1.8" fill="#f0b45f"/>
+    </g>
+  </defs>
+  <rect width="48" height="200" fill="#6a0a4a"/>
+  <rect y="3" width="48" height="2" fill="#f0b45f"/>
+  <!-- bead row 1 -->
+  <use href="#bead" x="8" y="18"/><use href="#bead" x="24" y="18"/><use href="#bead" x="40" y="18"/>
+  <rect y="31" width="48" height="2" fill="#f0b45f"/>
+  <!-- jaali mesh band -->
+  <rect y="33" width="48" height="112" fill="url(#mesh)"/>
+  <rect y="145" width="48" height="2" fill="#f0b45f"/>
+  <!-- bead row 2 -->
+  <use href="#bead" x="8" y="160"/><use href="#bead" x="24" y="160"/><use href="#bead" x="40" y="160"/>
+  <rect y="173" width="48" height="2" fill="#f0b45f"/>
+  <rect y="186" width="48" height="14" fill="#4c0636"/>
+  <rect y="190" width="48" height="2" fill="#f0b45f" opacity=".8"/>
+</svg>

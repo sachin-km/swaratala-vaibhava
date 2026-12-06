@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <defs>
+    <g id="drop-dark">
+      <path d="M0 -17 C10 -7 12 5 0 16 C-12 5 -10 -7 0 -17Z" fill="#7d1766"/>
+      <path d="M0 -10 C5 -4 6 3 0 9 C-6 3 -5 -4 0 -10Z" fill="none" stroke="#e8689f" stroke-width="1.2" opacity=".7"/>
+    </g>
+    <g id="drop-light">
+      <path d="M0 -17 C10 -7 12 5 0 16 C-12 5 -10 -7 0 -17Z" fill="#f7b98e"/>
+      <path d="M0 -10 C5 -4 6 3 0 9 C-6 3 -5 -4 0 -10Z" fill="none" stroke="#e5207e" stroke-width="1.2" opacity=".7"/>
+    </g>
+  </defs>
+  <rect width="256" height="128" fill="#e6188a"/>
+  <!-- horizontal zari threads -->
+  <path d="M0 1H256M0 65H256" stroke="#f6b184" stroke-width="1.2" opacity=".55"/>
+  <!-- vertical stripe pairs -->
+  <g fill="#f8b88d">
+    <rect x="-3" y="0" width="3" height="128"/><rect x="5" y="0" width="3" height="128"/>
+    <rect x="125" y="0" width="3" height="128"/><rect x="133" y="0" width="3" height="128"/>
+    <rect x="253" y="0" width="3" height="128"/>
+  </g>
+  <g fill="#f8b88d" opacity=".45">
+    <rect x="-9" y="0" width="1.4" height="128"/><rect x="14" y="0" width="1.4" height="128"/>
+    <rect x="119" y="0" width="1.4" height="128"/><rect x="142" y="0" width="1.4" height="128"/>
+  </g>
+  <use href="#drop-dark" x="66" y="34"/>
+  <use href="#drop-dark" x="66" y="98"/>
+  <use href="#drop-light" x="196" y="2"/>
+  <use href="#drop-light" x="196" y="66"/>
+  <use href="#drop-light" x="196" y="130"/>
+</svg>

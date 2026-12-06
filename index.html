@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Swaratāla Vaibhava — Tanpura · Metronome · Tabla</title>
+    <meta
+      name="description"
+      content="Swaratāla Vaibhava — a riyaz companion: a tanpura in all 12 pitches (Pa / Ma), a full-featured metronome with Indian taals, and a tabla that plays the theka at your tempo, all playing together, even in the background."
+    />
+    <meta name="theme-color" content="#f7cb0c" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Swaratāla Vaibhava" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-theme="tanpura">
+    <!-- saree backgrounds (one per tab, cross-faded) -->
+    <div class="saree" aria-hidden="true">
+      <div class="saree-layer saree-tanpura"><div class="saree-body"></div><div class="saree-border"></div></div>
+      <div class="saree-layer saree-metronome"><div class="saree-body"></div><div class="saree-border"></div></div>
+      <div class="saree-layer saree-tabla"><div class="saree-body"></div><div class="saree-border"></div></div>
+    </div>
+
+    <header class="masthead">
+      <div class="mast-top">
+        <button id="aboutBtn" class="chip about-btn" aria-haspopup="dialog">About</button>
+        <button id="installBtn" class="chip install" hidden>Install app</button>
+      </div>
+      <h1>Swarat&#257;la Vaibhava</h1>
+      <p class="sub">स्वरताल वैभव</p>
+    </header>
+
+    <div class="app">
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Choose instrument">
+        <button role="tab" id="tab-tanpura" data-tab="tanpura" aria-controls="panel-tanpura" aria-selected="true">
+          <b>Tanpura</b><small>तानपुरा</small><i class="live" hidden></i>
+        </button>
+        <button role="tab" id="tab-metronome" data-tab="metronome" aria-controls="panel-metronome" aria-selected="false">
+          <b>Metronome</b><small>लय</small><i class="live" hidden></i>
+        </button>
+        <button role="tab" id="tab-tabla" data-tab="tabla" aria-controls="panel-tabla" aria-selected="false">
+          <b>Tabla</b><small>तबला</small><i class="live" hidden></i>
+        </button>
+      </nav>
+
+      <!-- Tanpura (Sa pitch + pattern + play) -->
+      <section class="tp panel" id="panel-tanpura" role="tabpanel" aria-labelledby="tab-tanpura">
+        <div class="tp-head">
+          <h2>Tanpura <small>तानपुरा</small></h2>
+          <span class="tp-status" id="tanpuraStatus">Stopped</span>
+        </div>
+
+        <p class="tp-label">Select Pattern</p>
+        <div class="pattern" id="patternSeg" role="group" aria-label="Pattern">
+          <button data-v="pa"><b>सा पा</b><small>SA PA</small></button>
+          <button data-v="ma"><b>सा मा</b><small>SA MA</small></button>
+        </div>
+
+        <div id="noteGrid" class="tp-notes" role="radiogroup" aria-label="Sa pitch"></div>
+
+        <div class="tp-play">
+          <p class="tp-hint" id="tpHint">Click here to play!</p>
+          <button class="tp-btn" id="tanpuraBtn" aria-label="Play tanpura"></button>
+        </div>
+
+        <label class="tp-vol">
+          <span>VOLUME</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="tanpuraVol" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Tanpura volume" />
+          <output id="tanpuraVolOut"></output>
+        </label>
+
+        <details class="tp-adv">
+          <summary>More tuning options <span id="freqInfo"></span></summary>
+          <div class="tp-adv-body">
+            <label class="field">
+              <span>Fine tune</span>
+              <input id="cents" type="range" min="-50" max="50" step="1" value="0" />
+              <output id="centsOut"></output>
+            </label>
+            <p class="tp-note">
+              Tanpura recordings courtesy of
+              <a href="https://www.spardhaschoolofmusic.com/tools/tanpura" target="_blank" rel="noopener">Spardha School of Music</a>.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <!-- Metronome -->
+      <section class="card panel" id="panel-metronome" role="tabpanel" aria-labelledby="tab-metronome" hidden>
+        <div class="card-head">
+          <h2>Metronome <small>लय</small></h2>
+          <span class="status" id="metStatus">Stopped</span>
+        </div>
+        <p class="sync-note" id="metSync" hidden></p>
+
+        <div class="met-main">
+          <div class="dots" id="metDots" aria-label="Beats (tap a beat to change its accent)"></div>
+          <p class="hint center">Tap a beat to change its accent: strong → medium → soft → mute</p>
+
+          <div class="bpm-row">
+            <button class="round" data-step="-5">−5</button>
+            <button class="round" data-step="-1">−1</button>
+            <div class="bpm-display">
+              <strong id="metBpmNum">100</strong>
+              <span>BPM · <em id="metTempoName"></em></span>
+            </div>
+            <button class="round" data-step="1">+1</button>
+            <button class="round" data-step="5">+5</button>
+          </div>
+          <input id="metBpm" type="range" min="20" max="300" step="1" value="100" aria-label="Metronome tempo" />
+
+          <div class="met-actions">
+            <button class="chip big" id="tapBtn">Tap tempo</button>
+            <button class="tp-btn" id="metBtn" aria-label="Play metronome"></button>
+          </div>
+        </div>
+
+        <details class="fold" open>
+          <summary>Time signature &amp; taal</summary>
+          <div class="fold-body">
+            <div class="row wrap">
+              <label class="field inline">
+                <span>Beats</span>
+                <select id="metBeats"></select>
+              </label>
+              <label class="field inline">
+                <span>Note</span>
+                <select id="metNote">
+                  <option value="2">2 (half)</option>
+                  <option value="4">4 (quarter)</option>
+                  <option value="8">8 (eighth)</option>
+                  <option value="16">16</option>
+                </select>
+              </label>
+            </div>
+            <div class="chips" id="sigPresets"></div>
+            <p class="label">Taals</p>
+            <div class="chips" id="talaPresets"></div>
+          </div>
+        </details>
+
+        <details class="fold" open>
+          <summary>Subdivision &amp; sound</summary>
+          <div class="fold-body">
+            <div class="seg" id="subSeg" role="group" aria-label="Subdivision: clicks per beat">
+              <button data-v="1" aria-label="Off">Off</button>
+              <button data-v="2" aria-label="2 per beat, eighths">2</button>
+              <button data-v="3" aria-label="3 per beat, triplets">3</button>
+              <button data-v="4" aria-label="4 per beat, sixteenths">4</button>
+              <button data-v="6" aria-label="6 per beat">6</button>
+            </div>
+            <p class="hint">Extra soft clicks per beat: 2 = eighths, 3 = triplets, 4 = sixteenths.</p>
+            <label class="field">
+              <span>Click</span>
+              <select id="metSound"></select>
+            </label>
+            <label class="field">
+              <span>Volume</span>
+              <input id="metVol" type="range" min="0" max="1" step="0.01" value="0.8" />
+              <output id="metVolOut"></output>
+            </label>
+          </div>
+        </details>
+
+        <details class="fold">
+          <summary>Speed trainer</summary>
+          <div class="fold-body">
+            <label class="check"><input type="checkbox" id="trainOn" /> Gradually increase tempo</label>
+            <div class="row wrap train">
+              <label class="field inline"><span>Raise by</span><input id="trainStep" type="number" min="1" max="50" value="5" /><span>BPM</span></label>
+              <label class="field inline"><span>Every</span><input id="trainBars" type="number" min="1" max="64" value="4" /><span>bars</span></label>
+              <label class="field inline"><span>Up to</span><input id="trainTarget" type="number" min="20" max="300" value="160" /><span>BPM</span></label>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Tabla -->
+      <section class="card panel" id="panel-tabla" role="tabpanel" aria-labelledby="tab-tabla" hidden>
+        <div class="card-head">
+          <h2>Tabla <small>तबला</small></h2>
+          <span class="status" id="tablaStatus">Stopped</span>
+        </div>
+
+        <p class="label">Taal</p>
+        <div class="chips" id="taalPicker" role="radiogroup" aria-label="Taal"></div>
+        <p class="hint" id="taalInfo"></p>
+
+        <div class="bpm-row">
+          <button class="round" data-tstep="-5">−5</button>
+          <button class="round" data-tstep="-1">−1</button>
+          <div class="bpm-display">
+            <strong id="tablaBpmNum">80</strong>
+            <span>matras / min · <em id="layaName"></em></span>
+          </div>
+          <button class="round" data-tstep="1">+1</button>
+          <button class="round" data-tstep="5">+5</button>
+        </div>
+        <input id="tablaBpm" type="range" min="30" max="250" step="1" value="80" aria-label="Tabla tempo" />
+        <div class="chips" id="layaPresets"></div>
+
+        <div class="met-actions">
+          <button class="chip big" id="tablaTap">Tap tempo</button>
+          <button class="tp-btn" id="tablaBtn" aria-label="Play tabla"></button>
+        </div>
+
+        <div class="theka" id="thekaGrid" aria-label="Theka"></div>
+
+        <label class="check"><input type="checkbox" id="syncToggle" /> Keep the metronome in step with the tabla</label>
+        <p class="hint">
+          When both are playing, the metronome shares the tabla's tempo and clicks in time with it, strongest on sam.
+        </p>
+        <p class="label">Metronome clicks</p>
+        <div class="chips" id="syncEvery" role="radiogroup" aria-label="How often the metronome clicks"></div>
+        <p class="hint" id="syncEveryInfo"></p>
+
+        <label class="field">
+          <span>Volume</span>
+          <input id="tablaVol" type="range" min="0" max="1" step="0.01" value="0.85" />
+          <output id="tablaVolOut"></output>
+        </label>
+        <p class="tp-note">The tabla is tuned to the Sa you pick on the Tanpura tab (<b id="tablaSa"></b>).</p>
+      </section>
+
+      <!-- Settings (shared) -->
+      <details class="settings">
+        <summary>Playback &amp; sleep timer</summary>
+        <div class="fold-body">
+          <label class="field">
+            <span>Master</span>
+            <input id="masterVol" type="range" min="0" max="1" step="0.01" value="0.9" />
+            <output id="masterVolOut"></output>
+          </label>
+          <label class="check"><input type="checkbox" id="bgToggle" /> Keep playing in background / screen off</label>
+          <label class="check"><input type="checkbox" id="wakeToggle" /> Keep screen awake while playing</label>
+          <label class="field">
+            <span>Sleep timer</span>
+            <select id="sleepSel">
+              <option value="0">Off</option>
+              <option value="15">15 min</option>
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60">1 hour</option>
+              <option value="90">1.5 hours</option>
+              <option value="120">2 hours</option>
+              <option value="180">3 hours</option>
+            </select>
+            <output id="sleepLeft"></output>
+          </label>
+          <p class="hint">
+            To stop while the app is in the background, use the lock-screen / notification player controls, or reopen the
+            app and tap <strong>Stop all</strong>. On iPhone, tap Share → <em>Add to Home Screen</em> for the most reliable
+            background audio.
+          </p>
+        </div>
+      </details>
+
+      <footer class="foot">
+        Made for riyaz · works offline once loaded<br />
+        <span class="built">Built by <a href="https://sachinkothamasa.com/" target="_blank" rel="noopener">Sachin Kothamasa</a></span>
+      </footer>
+    </div>
+
+    <dialog id="aboutDlg" class="about" aria-labelledby="aboutTitle">
+      <form method="dialog">
+        <h2 id="aboutTitle">Swarat&#257;la Vaibhava <small>स्वरताल वैभव</small></h2>
+        <p>
+          A riyaz companion: a tanpura in all twelve pitches (Sa&nbsp;Pa / Sa&nbsp;Ma), a metronome with Indian taals,
+          and a tabla that plays the theka at your tempo. They can all play together, even in the background.
+        </p>
+        <p class="about-by">
+          Built by
+          <a href="https://sachinkothamasa.com/" target="_blank" rel="noopener"><b>Sachin Kothamasa</b></a>
+        </p>
+        <p class="about-small">
+          Free and open source:
+          <a href="https://github.com/sachin-km/swaratala-vaibhava" target="_blank" rel="noopener">View on GitHub</a><br />
+          Tanpura recordings courtesy of
+          <a href="https://www.spardhaschoolofmusic.com/tools/tanpura" target="_blank" rel="noopener">Spardha School of Music</a>.
+        </p>
+        <button class="chip big about-close" value="close">Close</button>
+      </form>
+    </dialog>
+
+    <div class="bar">
+      <button id="allBtn" class="all-btn">Start all</button>
+      <span id="allStatus" class="all-status">Nothing playing</span>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

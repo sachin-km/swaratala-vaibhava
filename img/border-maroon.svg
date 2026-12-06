@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="150" viewBox="0 0 64 150">
+  <defs>
+    <g id="jaali">
+      <circle r="15" fill="#f1ab2e" stroke="#f9d36a" stroke-width="2"/>
+      <path d="M-15 0H15M0 -15V15M-10.6 -10.6L10.6 10.6M10.6 -10.6L-10.6 10.6" stroke="#b86a14" stroke-width="1.2"/>
+      <circle r="9" fill="none" stroke="#b86a14" stroke-width="1.2"/>
+      <circle r="3" fill="#8a0b1b"/>
+    </g>
+  </defs>
+  <rect width="64" height="150" fill="#9b0a1d"/>
+  <rect y="0" width="64" height="2.4" fill="#f1ab2e"/>
+  <rect y="4" width="64" height="1.2" fill="#f1ab2e" opacity=".8"/>
+
+  <!-- disc row 1 -->
+  <rect y="9" width="64" height="1.2" fill="#f1ab2e" opacity=".8"/>
+  <rect y="51" width="64" height="1.2" fill="#f1ab2e" opacity=".8"/>
+  <g fill="#f1ab2e"><rect x="0" y="11" width="3" height="40"/><rect x="29" y="11" width="3" height="40"/><rect x="5" y="11" width="1.2" height="40"/><rect x="34" y="11" width="1.2" height="40"/></g>
+  <use href="#jaali" x="18" y="31"/>
+  <use href="#jaali" x="49" y="31"/>
+
+  <!-- plain maroon field -->
+  <rect y="74" width="64" height="1" fill="#f1ab2e" opacity=".35"/>
+
+  <!-- disc row 2 -->
+  <rect y="98" width="64" height="1.2" fill="#f1ab2e" opacity=".8"/>
+  <rect y="140" width="64" height="1.2" fill="#f1ab2e" opacity=".8"/>
+  <g fill="#f1ab2e"><rect x="0" y="100" width="3" height="40"/><rect x="29" y="100" width="3" height="40"/><rect x="5" y="100" width="1.2" height="40"/><rect x="34" y="100" width="1.2" height="40"/></g>
+  <use href="#jaali" x="18" y="120"/>
+  <use href="#jaali" x="49" y="120"/>
+  <rect y="145.6" width="64" height="1.2" fill="#f1ab2e" opacity=".8"/>
+  <rect y="147.6" width="64" height="2.4" fill="#f1ab2e"/>
+</svg>

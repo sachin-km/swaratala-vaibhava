@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="60" viewBox="0 0 64 60">
+  <defs>
+    <g id="jaali">
+      <circle r="15" fill="#f1ab2e" stroke="#f9d36a" stroke-width="2"/>
+      <path d="M-15 0H15M0 -15V15M-10.6 -10.6L10.6 10.6M10.6 -10.6L-10.6 10.6" stroke="#b86a14" stroke-width="1.2"/>
+      <circle r="9" fill="none" stroke="#b86a14" stroke-width="1.2"/>
+      <circle r="3" fill="#8a0b1b"/>
+    </g>
+  </defs>
+  <rect width="64" height="60" fill="#9b0a1d"/>
+  <rect y="0" width="64" height="2.4" fill="#f1ab2e"/>
+  <rect y="4" width="64" height="1.2" fill="#f1ab2e" opacity=".8"/>
+  <rect y="54" width="64" height="1.2" fill="#f1ab2e" opacity=".8"/>
+  <rect y="57.6" width="64" height="2.4" fill="#f1ab2e"/>
+  <g fill="#f1ab2e"><rect x="0" y="8" width="3" height="44"/><rect x="29" y="8" width="3" height="44"/><rect x="5" y="8" width="1.2" height="44"/><rect x="34" y="8" width="1.2" height="44"/></g>
+  <use href="#jaali" x="18" y="30"/>
+  <use href="#jaali" x="49" y="30"/>
+</svg>
