@@ -95,8 +95,39 @@ function makeImpulse(seconds, decay) {
 // MediaStream into a real <audio> element. Browsers treat that as media
 // playback, so it keeps running with the screen off / browser in the
 // background and shows lock-screen controls via the Media Session API.
+//
+// The stream → <audio> path adds an extra buffering hop that can crackle or drop
+// out on phones, so while the page is on screen the mix goes straight to the
+// device output. The <audio> element still plays (silently) so the browser keeps
+// the media session; the mix is switched onto the stream only once the page is hidden.
+let outTarget = null; // "direct" | "stream"
+
+function setOutput(target) {
+  if (target === outTarget) return;
+  const prev = outTarget;
+  outTarget = target;
+  const node = target === "stream" ? streamDest : ctx.destination;
+  comp.connect(node);
+  if (prev) {
+    // overlap for a moment so the hand-over doesn't click
+    const old = prev === "stream" ? streamDest : ctx.destination;
+    setTimeout(() => {
+      try {
+        comp.disconnect(old);
+      } catch (_) {}
+    }, 250);
+  }
+}
+
+// exposed for tests / tooling
+export const _dev = {
+  setOutput: (t) => setOutput(t),
+  get output() {
+    return outTarget;
+  },
+};
+
 function route() {
-  comp.disconnect();
   if (backgroundMode && ctx.createMediaStreamDestination) {
     if (!streamDest) {
       streamDest = ctx.createMediaStreamDestination();
@@ -107,20 +138,18 @@ function route() {
         if (!selfPause && users > 0) externalPauseHandler();
       });
     }
-    comp.connect(streamDest);
+    setOutput(document.hidden ? "stream" : "direct");
     selfPause = false;
     const p = audioEl.play();
     if (p && p.catch) {
       p.catch(() => {
-        // Element couldn't start (policy / unsupported) → fall back to direct output.
-        try {
-          comp.disconnect();
-          comp.connect(ctx.destination);
-        } catch (_) {}
+        // Element couldn't start (policy / unsupported) → stay on direct output.
+        selfPause = true;
+        setOutput("direct");
       });
     }
   } else {
-    comp.connect(ctx.destination);
+    setOutput("direct");
     if (audioEl) {
       selfPause = true;
       audioEl.pause();
@@ -323,6 +352,9 @@ export function release() {
 }
 
 document.addEventListener("visibilitychange", () => {
+  if (ctx && streamDest && backgroundMode) {
+    setOutput(document.hidden ? "stream" : "direct");
+  }
   if (!document.hidden && ctx && users > 0 && ctx.state !== "running") {
     ctx.resume().catch(() => {});
   }
